@@ -95,7 +95,7 @@ export default function Catalogo() {
         etiqueta="Catálogo"
         titulo={actual ? actual.nombre : 'Nuestro catálogo'}
         subtitulo={actual ? actual.descripcion : 'Elige los artículos, personalízalos con tu marca y envíanos tu lista para recibir la cotización.'}
-        imagen={actual ? actual.imagen : './img/hero/papeleria.webp'}
+        imagen={actual ? actual.imagen : './img/productos/po-01.webp'}
       >
         <nav className="mt-6 flex items-center gap-2 text-sm text-slate-400">
           <Link to="/" className="hover:text-white">Inicio</Link>
@@ -268,11 +268,11 @@ function Lateral({ categoria, conteo, total, elegir }) {
 
         <div className="mx-3 my-4 border-t border-dashed border-slate-200" />
 
-        <Link to="/servicios" className={fila(false)}>
+        <Link to="/personaliza" className={fila(false)}>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ganet-lime/15 text-ganet-green">
-            <Icono nombre="Calculator" className="h-4 w-4" />
+            <Icono nombre="Palette" className="h-4 w-4" />
           </span>
-          <span className="leading-tight">Servicios contables</span>
+          <span className="leading-tight">Personaliza en vivo</span>
           <ArrowRight className="ml-auto h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-ganet-blue" />
         </Link>
       </nav>

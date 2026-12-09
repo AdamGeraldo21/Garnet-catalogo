@@ -13,12 +13,11 @@ import NoEncontrado from './NoEncontrado'
 
 // Puntos destacados por línea (se muestran en la ficha).
 const DESTACADOS = {
-  oficina: ['Marcas reconocidas', 'Por caja o por unidad', 'Reabastecimiento para tu oficina'],
-  papeleria: ['Calidad escolar y profesional', 'Listas escolares completas', 'Precios por volumen'],
   pop: ['Con el logo de tu empresa', 'Ideal para eventos y regalos', 'Varias técnicas de impresión'],
   textil: ['Bordado y serigrafía duraderos', 'Tallas S a XXL', 'Uniformes para todo tu equipo'],
   stickers: ['Vinil resistente al agua', 'Corte a la medida', 'Impresión a todo color'],
-  limpieza: ['Hogar, oficina e industria', 'Por galón o cubeta', 'Aromas a elección'],
+  dtf: ['Sin límite de colores', 'Funciona en cualquier tela', 'Resistente al lavado'],
+  uvdtf: ['Relieve y acabado brillante', 'Se aplica sin calor', 'Vidrio, metal, madera y acrílico'],
 }
 const CANTIDADES_RAPIDAS = [1, 5, 10, 25, 50, 100]
 const VOLUMEN = 25

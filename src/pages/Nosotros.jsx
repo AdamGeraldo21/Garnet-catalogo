@@ -4,17 +4,45 @@ import Icono from '../components/Icono'
 import AnatomiaMarca from '../components/AnatomiaMarca'
 import { Contador, PageHeader, Reveal, Titulo } from '../components/Animados'
 import isotipo from '../assets/logo-mark.png'
-import { CATEGORIAS, EMPRESA, PRODUCTOS, SERVICIOS } from '../data/catalogo'
+import { CATEGORIAS, EMPRESA, PRODUCTOS } from '../data/catalogo'
 import { MISION, POR_QUE, QUIENES_SOMOS, VALORES, VISION } from '../data/nosotros'
+
+// Collage de fotos inclinadas para la cabecera.
+const FOTOS_COLLAGE = [
+  { src: './img/hero/equipo.webp', clase: 'left-0 top-4 w-[58%]', giro: '-rotate-6', retraso: '0ms' },
+  { src: './img/productos/st-01.webp', clase: 'right-0 top-0 w-[48%]', giro: 'rotate-[5deg]', retraso: '120ms' },
+  { src: './img/productos/po-02.webp', clase: 'bottom-0 left-[22%] w-[52%]', giro: 'rotate-2', retraso: '240ms' },
+]
+
+function Collage() {
+  return (
+    <div className="relative mx-auto h-[22rem] max-w-lg">
+      {FOTOS_COLLAGE.map((f) => (
+        <div key={f.src} className={`absolute animate-fade-up hover:z-10 ${f.clase}`} style={{ animationDelay: f.retraso }}>
+          <div className={`${f.giro} rounded-2xl bg-white p-2 shadow-2xl shadow-black/40 transition duration-500 hover:z-10 hover:rotate-0 hover:scale-105`}>
+            <img src={f.src} alt="" className="aspect-[4/3] w-full rounded-xl object-cover" />
+          </div>
+        </div>
+      ))}
+      <div className="absolute -left-4 bottom-10 z-10 grid h-24 w-24 animate-float place-items-center rounded-full bg-ganet-lime text-center font-display text-[11px] font-extrabold uppercase leading-tight text-ganet-ink shadow-xl">
+        Hecho
+        <br />
+        con tu
+        <br />
+        marca
+      </div>
+    </div>
+  )
+}
 
 export default function Nosotros() {
   return (
     <>
       <PageHeader
         etiqueta="Sobre nosotros"
-        titulo={<>Somos tu <span className="text-gradient">aliado integral</span></>}
-        subtitulo="Suministros, personalización y servicios contables reunidos en una sola empresa dominicana."
-        imagen="./img/hero/equipo.webp"
+        titulo={<>Somos tu <span className="text-gradient">aliado en personalización</span></>}
+        subtitulo="Productos personalizados con tu marca, hechos por una empresa dominicana que cuida cada detalle."
+        lado={<Collage />}
       />
 
       {/* Quiénes somos */}
@@ -28,7 +56,7 @@ export default function Nosotros() {
             {[
               [CATEGORIAS.length, 'Líneas'],
               [PRODUCTOS.length, 'Artículos', '+'],
-              [SERVICIOS.length, 'Servicios'],
+              [5, 'Técnicas'],
             ].map(([n, l, pre]) => (
               <div key={l} className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-200">
                 <p className="font-display text-3xl font-extrabold text-ganet-ink"><Contador hasta={n} prefijo={pre} /></p>
@@ -39,7 +67,7 @@ export default function Nosotros() {
         </Reveal>
 
         <Reveal retraso={150} className="relative grid grid-cols-2 gap-4">
-          <img src="./img/hero/oficina.webp" alt="" className="aspect-[3/4] w-full rounded-[2rem] object-cover shadow-xl" />
+          <img src="./img/productos/te-02.webp" alt="" className="aspect-[3/4] w-full rounded-[2rem] object-cover shadow-xl" />
           <div className="grid gap-4 pt-12">
             <img src="./img/productos/st-01.webp" alt="" className="aspect-square w-full rounded-[2rem] object-cover shadow-xl" />
             <img src="./img/productos/po-02.webp" alt="" className="aspect-square w-full rounded-[2rem] object-cover shadow-xl" />
@@ -131,7 +159,7 @@ export default function Nosotros() {
             <h3 className="mt-2 font-display text-3xl font-bold">{EMPRESA.ceo}</h3>
             <p className="text-ganet-blue">CEO & Founder</p>
             <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              Al frente de Ganet, impulsa una empresa pensada para que cada cliente tenga un aliado que entienda sus necesidades y cuide cada detalle, desde una resma de papel hasta sus estados financieros.
+              Al frente de Ganet, impulsa una empresa pensada para que cada cliente tenga un aliado que entienda sus necesidades y cuide cada detalle, desde un sticker hasta el uniforme de todo su equipo.
             </p>
             <Link to="/contacto" className="group mt-7 inline-flex items-center gap-2 rounded-full bg-ganet-ink px-6 py-3 font-semibold text-white transition hover:bg-ganet-blue">
               Hablemos <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

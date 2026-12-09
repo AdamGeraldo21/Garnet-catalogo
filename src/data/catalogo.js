@@ -39,26 +39,6 @@ export const COLORES = {
 
 export const CATEGORIAS = [
   {
-    id: 'oficina',
-    nombre: 'Artículos para Oficina',
-    corto: 'Oficina',
-    icono: 'Briefcase',
-    color: 'from-ganet-blue to-ganet-sky',
-    acento: '#039EFF',
-    imagen: './img/productos/of-02.webp',
-    descripcion: 'Suministros de escritorio y papelería para mantener un ambiente de trabajo eficiente.',
-  },
-  {
-    id: 'papeleria',
-    nombre: 'Papelería y Materiales Escolares',
-    corto: 'Papelería',
-    icono: 'PencilRuler',
-    color: 'from-ganet-sky to-ganet-cyan',
-    acento: '#22BDFA',
-    imagen: './img/productos/pa-02.webp',
-    descripcion: 'Amplia variedad de productos de calidad para escuelas, oficinas y uso personal.',
-  },
-  {
     id: 'pop',
     nombre: 'Artículos Personalizados (POP)',
     corto: 'Artículos POP',
@@ -89,64 +69,31 @@ export const CATEGORIAS = [
     descripcion: 'Diseño y producción de stickers adaptados a cada promoción y cliente.',
   },
   {
-    id: 'limpieza',
-    nombre: 'Limpieza e Insumos Químicos',
-    corto: 'Limpieza',
-    icono: 'SprayCan',
-    color: 'from-ganet-sky to-ganet-green',
-    acento: '#22BDFA',
-    imagen: './img/productos/li-01.webp',
-    descripcion: 'Para restaurantes, cocinas industriales, hogares y vehículos.',
+    id: 'dtf',
+    nombre: 'DTF Textil',
+    corto: 'DTF Textil',
+    icono: 'Layers',
+    color: 'from-ganet-blue to-ganet-lime',
+    acento: '#039EFF',
+    imagen: './img/productos/te-02.webp',
+    descripcion: 'Transfers a todo color para cualquier tela: diseños con degradados y detalle fino, sin mínimos altos.',
+  },
+  {
+    id: 'uvdtf',
+    nombre: 'UV DTF',
+    corto: 'UV DTF',
+    icono: 'Sparkles',
+    color: 'from-ganet-cyan to-ganet-blue',
+    acento: '#03E9FF',
+    imagen: './img/productos/po-02.webp',
+    descripcion: 'Calcomanías UV con relieve y brillo para termos, tazas, vidrio, metal y superficies duras.',
   },
 ]
 
-export const SERVICIOS = [
-  {
-    id: 'contabilidad',
-    nombre: 'Contabilidad',
-    icono: 'Calculator',
-    descripcion:
-      'Servicios contables completos: registros, informes financieros y análisis de costos, cumpliendo las normativas fiscales y contables.',
-    puntos: ['Registros contables', 'Estados financieros', 'Análisis de costos', 'Nómina y conciliaciones'],
-  },
-  {
-    id: 'auditoria',
-    nombre: 'Auditoría',
-    icono: 'ShieldCheck',
-    descripcion:
-      'Auditorías internas y externas que aseguran la precisión y confiabilidad de tu información financiera, identificando mejoras y reduciendo riesgos.',
-    puntos: ['Auditoría interna', 'Auditoría externa', 'Control de riesgos', 'Informe de mejoras'],
-  },
-  {
-    id: 'fiscal',
-    nombre: 'Asesoría Fiscal',
-    icono: 'Landmark',
-    descripcion:
-      'Optimizamos la carga tributaria de tu empresa cumpliendo con la ley y buscando ahorros fiscales.',
-    puntos: ['Planificación tributaria', 'Declaraciones DGII', 'Ahorro fiscal legal', 'Acompañamiento continuo'],
-  },
-]
-
-const TEC_TEXTIL = ['Bordado', 'Serigrafía', 'Sublimación']
-const TEC_POP = ['Impresión full color', 'Serigrafía', 'Grabado láser']
+const TEC_TEXTIL = ['Bordado', 'Serigrafía', 'DTF', 'Sublimación']
+const TEC_POP = ['Impresión full color', 'UV DTF', 'Serigrafía', 'Grabado láser']
 
 export const PRODUCTOS = [
-  // Oficina
-  { id: 'of-01', categoria: 'oficina', nombre: 'Resma de papel bond', descripcion: 'Papel blanco de alta blancura para impresión y copiado, ideal para el uso diario de la oficina.', opciones: ['Carta 8½×11', 'Legal 8½×14'], unidad: 'Resma (500 hojas)', etiqueta: 'Más pedido', icono: 'FileStack', imagen: './img/productos/of-01.webp' },
-  { id: 'of-02', categoria: 'oficina', nombre: 'Folders y carpetas', descripcion: 'Folders manila, carpetas de 3 aros y archivadores de palanca para mantener todo en orden.', opciones: ['Manila', '3 aros', 'Palanca'], unidad: 'Caja / unidad', icono: 'FolderOpen', imagen: './img/productos/of-02.webp' },
-  { id: 'of-03', categoria: 'oficina', nombre: 'Grapadoras y perforadoras', descripcion: 'Grapadoras de escritorio, de alto rendimiento y perforadoras con sus repuestos.', opciones: ['Estándar', 'Alto rendimiento', 'Perforadora'], unidad: 'Unidad', icono: 'Paperclip', imagen: './img/productos/of-03.webp' },
-  { id: 'of-04', categoria: 'oficina', nombre: 'Bolígrafos y marcadores', descripcion: 'Bolígrafos, resaltadores y marcadores permanentes y de pizarra.', opciones: ['Azul', 'Negro', 'Rojo', 'Surtido'], unidad: 'Caja (12 u)', etiqueta: 'Más pedido', icono: 'PenLine', imagen: './img/productos/of-04.webp' },
-  { id: 'of-05', categoria: 'oficina', nombre: 'Tóner y cartuchos', descripcion: 'Consumibles de impresión para las principales marcas de impresoras.', opciones: ['HP', 'Canon', 'Epson', 'Brother'], unidad: 'Unidad', icono: 'Printer', imagen: './img/productos/of-05.webp' },
-  { id: 'of-06', categoria: 'oficina', nombre: 'Organizadores de escritorio', descripcion: 'Bandejas, porta lápices y organizadores para un escritorio en orden.', opciones: ['Metal', 'Acrílico'], unidad: 'Unidad', icono: 'LayoutGrid', imagen: './img/productos/of-06.webp' },
-
-  // Papelería y escolares
-  { id: 'pa-01', categoria: 'papeleria', nombre: 'Cuadernos', descripcion: 'Cuadernos cosidos y de espiral, rayados o cuadriculados.', opciones: ['100 hojas', '200 hojas', 'Espiral'], unidad: 'Paquete', etiqueta: 'Más pedido', icono: 'NotebookPen', imagen: './img/productos/pa-01.webp' },
-  { id: 'pa-02', categoria: 'papeleria', nombre: 'Lápices y colores', descripcion: 'Lápices de grafito, colores de madera y crayones.', opciones: ['Lápiz #2', 'Colores x12', 'Colores x24', 'Crayones'], unidad: 'Caja', icono: 'Pencil', imagen: './img/productos/pa-02.webp' },
-  { id: 'pa-03', categoria: 'papeleria', nombre: 'Kit escolar completo', descripcion: 'Paquete armado por grado con los útiles de la lista escolar.', opciones: ['Inicial', 'Primaria', 'Secundaria'], unidad: 'Kit', etiqueta: 'Nuevo', icono: 'Backpack', imagen: './img/productos/pa-03.webp' },
-  { id: 'pa-04', categoria: 'papeleria', nombre: 'Cartulinas y foamis', descripcion: 'Cartulinas, papel construcción y foamis para manualidades.', opciones: ['Colores surtidos', 'Escarchado'], unidad: 'Paquete', icono: 'Layers', imagen: './img/productos/pa-04.webp' },
-  { id: 'pa-05', categoria: 'papeleria', nombre: 'Tijeras, pegamento y reglas', descripcion: 'Material básico de corte, pegado y medición.', opciones: ['Escolar', 'Oficina'], unidad: 'Unidad', icono: 'Scissors', imagen: './img/productos/pa-05.webp' },
-  { id: 'pa-06', categoria: 'papeleria', nombre: 'Calculadoras', descripcion: 'Calculadoras básicas, de escritorio y científicas.', opciones: ['Básica', 'Escritorio', 'Científica'], unidad: 'Unidad', icono: 'Calculator', imagen: './img/productos/pa-06.webp' },
-
   // POP
   { id: 'po-01', categoria: 'pop', nombre: 'Tazas personalizadas', descripcion: 'Tazas de cerámica de 11 oz con tu logo o diseño a todo color. Ideales para regalos corporativos.', opciones: ['11 oz', '15 oz'], unidad: 'Unidad', etiqueta: 'Personalizable', icono: 'Coffee', imagen: './img/productos/po-01.webp', mockup: 'taza', colores: 'pop', tecnicas: ['Sublimación', 'Impresión full color'] },
   { id: 'po-02', categoria: 'pop', nombre: 'Termos y botellas', descripcion: 'Termos de acero inoxidable que conservan la temperatura, grabados con tu marca.', opciones: ['500 ml', '750 ml'], unidad: 'Unidad', etiqueta: 'Personalizable', icono: 'CupSoda', imagen: './img/productos/po-02.webp', mockup: 'termo', colores: 'metal', tecnicas: ['Grabado láser', 'Impresión full color'] },
@@ -168,13 +115,21 @@ export const PRODUCTOS = [
   { id: 'st-03', categoria: 'stickers', nombre: 'Rotulación de vehículos', descripcion: 'Vinil impreso o de corte para flotillas y vehículos de reparto.', opciones: ['Puertas', 'Vidrio trasero', 'Full wrap'], unidad: 'Proyecto', icono: 'Car', imagen: './img/productos/st-03.webp' },
   { id: 'st-04', categoria: 'stickers', nombre: 'Vinil para vitrinas', descripcion: 'Rotulación de cristales, vitrinas y señalización interior.', opciones: ['Esmerilado', 'Full color'], unidad: 'Pie²', etiqueta: 'Nuevo', icono: 'Store' },
 
-  // Limpieza
-  { id: 'li-01', categoria: 'limpieza', nombre: 'Desinfectante multiusos', descripcion: 'Limpia y desinfecta pisos y superficies con aroma duradero.', opciones: ['Lavanda', 'Limón', 'Pino'], unidad: 'Galón', etiqueta: 'Más pedido', icono: 'Droplets', imagen: './img/productos/li-01.webp' },
-  { id: 'li-02', categoria: 'limpieza', nombre: 'Desengrasante industrial', descripcion: 'Para cocinas industriales, campanas y equipos de restaurante.', opciones: ['Galón', 'Cubeta 5 gal'], unidad: 'Galón', icono: 'FlaskConical', imagen: './img/productos/li-02.webp' },
-  { id: 'li-03', categoria: 'limpieza', nombre: 'Lavaplatos líquido', descripcion: 'Concentrado de alto rendimiento para uso doméstico y comercial.', opciones: ['Galón', 'Cubeta 5 gal'], unidad: 'Galón', icono: 'Sparkles', imagen: './img/productos/li-03.webp' },
-  { id: 'li-04', categoria: 'limpieza', nombre: 'Detergente y blanqueador', descripcion: 'Detergente líquido, cloro e hipoclorito para lavandería y desinfección.', opciones: ['Detergente', 'Cloro', 'Suavizante'], unidad: 'Galón', icono: 'Beaker', imagen: './img/productos/li-04.webp' },
-  { id: 'li-05', categoria: 'limpieza', nombre: 'Línea automotriz', descripcion: 'Shampoo para vehículos, silicona, cera y limpiavidrios.', opciones: ['Shampoo', 'Silicona', 'Cera', 'Limpiavidrios'], unidad: 'Galón', icono: 'CarFront', imagen: './img/productos/li-05.webp' },
-  { id: 'li-06', categoria: 'limpieza', nombre: 'Papel y dispensadores', descripcion: 'Papel higiénico, toallas de mano y dispensadores.', opciones: ['Papel jumbo', 'Toalla en rollo', 'Dispensador'], unidad: 'Fardo', icono: 'ScrollText', imagen: './img/productos/li-06.webp' },
+  // DTF Textil
+  { id: 'dt-01', categoria: 'dtf', nombre: 'Transfers DTF por metro', descripcion: 'Hoja DTF lista para planchar con todos tus diseños acomodados. Tú la aplicas o la aplicamos nosotros.', opciones: ['½ metro', '1 metro', 'Por diseño'], unidad: 'Metro', etiqueta: 'Nuevo', icono: 'Layers' },
+  { id: 'dt-02', categoria: 'dtf', nombre: 'T-shirts con DTF', descripcion: 'Camisetas con impresión DTF a todo color, ideal para diseños con degradados, fotos y detalles finos.', opciones: ['S', 'M', 'L', 'XL', 'XXL'], unidad: 'Unidad', etiqueta: 'Más pedido', icono: 'Shirt', mockup: 'camiseta', colores: 'textil', tecnicas: ['DTF'] },
+  { id: 'dt-03', categoria: 'dtf', nombre: 'Hoodies y sudaderas', descripcion: 'Sudaderas con capucha o cuello redondo con tu diseño en pecho, espalda o mangas.', opciones: ['S', 'M', 'L', 'XL', 'XXL'], unidad: 'Unidad', icono: 'Shirt' },
+  { id: 'dt-04', categoria: 'dtf', nombre: 'Gorras con DTF', descripcion: 'Gorras con transfer DTF frontal a todo color, sin límite de colores en el diseño.', opciones: ['Clásica', 'Trucker'], unidad: 'Unidad', etiqueta: 'Personalizable', icono: 'HardHat', mockup: 'gorra', colores: 'textil', tecnicas: ['DTF'] },
+  { id: 'dt-05', categoria: 'dtf', nombre: 'Uniformes deportivos', descripcion: 'Camisetas de equipo con nombre, número y patrocinadores en DTF resistente al lavado.', opciones: ['Con nombre y número', 'Solo logo'], unidad: 'Unidad', icono: 'BadgeCheck', mockup: 'camiseta', colores: 'textil', tecnicas: ['DTF'] },
+  { id: 'dt-06', categoria: 'dtf', nombre: 'Tote bags con DTF', descripcion: 'Bolsas de tela con diseño a todo color, perfectas para eventos y regalos de marca.', opciones: ['Tela cruda', 'Tela negra'], unidad: 'Unidad', icono: 'ShoppingBag', mockup: 'bolsa', colores: 'natural', tecnicas: ['DTF'] },
+
+  // UV DTF
+  { id: 'uv-01', categoria: 'uvdtf', nombre: 'Calcomanías UV DTF para termos', descripcion: 'Diseño en relieve con acabado brillante que se adhiere a termos y botellas sin necesidad de calor.', opciones: ['Logo pequeño', 'Diseño envolvente'], unidad: 'Unidad', etiqueta: 'Más pedido', icono: 'CupSoda', mockup: 'termo', colores: 'metal', tecnicas: ['UV DTF'] },
+  { id: 'uv-02', categoria: 'uvdtf', nombre: 'Calcomanías UV DTF para tazas', descripcion: 'Personaliza tazas de cerámica, vidrio o acero con colores vivos y resistentes al uso diario.', opciones: ['11 oz', '15 oz', 'Vaso de vidrio'], unidad: 'Unidad', etiqueta: 'Personalizable', icono: 'Coffee', mockup: 'taza', colores: 'pop', tecnicas: ['UV DTF'] },
+  { id: 'uv-03', categoria: 'uvdtf', nombre: 'Etiquetas 3D con relieve', descripcion: 'Etiquetas con textura y brillo para envases, cajas y productos que quieren verse premium.', opciones: ['Redonda', 'Rectangular', 'Forma libre'], unidad: 'Ciento', etiqueta: 'Nuevo', icono: 'Tag', mockup: 'etiqueta', colores: 'pop', tecnicas: ['UV DTF'] },
+  { id: 'uv-04', categoria: 'uvdtf', nombre: 'Libretas y agendas', descripcion: 'Portadas personalizadas con logo en relieve UV para regalos corporativos.', opciones: ['A5', 'A6'], unidad: 'Unidad', icono: 'BookOpen', mockup: 'libreta', colores: 'pop', tecnicas: ['UV DTF'] },
+  { id: 'uv-05', categoria: 'uvdtf', nombre: 'Superficies duras', descripcion: 'Aplicación sobre vidrio, metal, madera, acrílico y plástico: placas, cajas, cascos, laptops y más.', opciones: ['Vidrio', 'Metal', 'Madera', 'Acrílico'], unidad: 'Unidad', icono: 'Sparkles' },
+  { id: 'uv-06', categoria: 'uvdtf', nombre: 'Hoja UV DTF por metro', descripcion: 'Hoja con todos tus diseños listos para despegar y pegar. Ideal para emprendedores y revendedores.', opciones: ['A3', '½ metro', '1 metro'], unidad: 'Hoja / metro', icono: 'Layers' },
 ]
 
 export const categoriaDe = (producto) => CATEGORIAS.find((c) => c.id === producto.categoria)
