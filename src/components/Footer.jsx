@@ -13,7 +13,7 @@ export default function Footer() {
         <div>
           <img src={logo} alt="Ganet Soluciones Empresariales S.R.L." className="h-20 w-auto" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Suministros de oficina, artículos con tu marca, limpieza y servicios contables para empresas en Santo Domingo.
+            Productos personalizados con tu marca: artículos POP, bordados, stickers, DTF textil y UV DTF para empresas en Santo Domingo.
           </p>
         </div>
 

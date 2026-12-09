@@ -2,12 +2,11 @@ import { useState } from 'react'
 import { Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
 import { PageHeader, Reveal } from '../components/Animados'
 import Selector from '../components/Selector'
-import { CATEGORIAS, EMPRESA, SERVICIOS } from '../data/catalogo'
+import { CATEGORIAS, EMPRESA } from '../data/catalogo'
 import { abrirWhatsapp } from '../context/Cotizacion'
 
 const GRUPOS = [
   { titulo: 'Productos', opciones: CATEGORIAS.map((c) => ({ valor: c.nombre, label: c.nombre, icono: c.icono })) },
-  { titulo: 'Servicios', opciones: SERVICIOS.map((s) => ({ valor: s.nombre, label: s.nombre, icono: s.icono })) },
   { titulo: 'Otro', opciones: [{ valor: 'Otro', label: 'Otro tema', icono: 'MessageCircle', detalle: 'Cuéntanos en el mensaje' }] },
 ]
 
@@ -95,14 +94,38 @@ export default function Contacto() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
-        <Reveal className="overflow-hidden rounded-[2rem] shadow-xl ring-1 ring-slate-200">
+        <Reveal className="relative overflow-hidden rounded-[2rem] bg-ganet-ink shadow-2xl shadow-ganet-ink/30 ring-1 ring-ganet-ink/20">
+          {/* Mapa en modo oscuro: se invierte y se gira el tono hacia los azules de la marca */}
           <iframe
             title="Ubicación de Ganet"
             src={`https://maps.google.com/maps?q=${encodeURIComponent('Residencial Tierra Llana, Alameda, Santo Domingo Oeste, República Dominicana')}&z=15&output=embed`}
-            className="h-96 w-full grayscale-[30%]"
+            className="h-[28rem] w-full [filter:invert(92%)_hue-rotate(180deg)_saturate(1.4)_brightness(0.95)]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ganet-ink/85 via-ganet-ink/20 to-transparent mix-blend-multiply" />
+
+          {/* Pin con pulso en el centro */}
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full">
+            <span className="absolute left-1/2 top-full h-10 w-10 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-ganet-lime/60" />
+            <span className="relative grid h-12 w-12 place-items-center rounded-full rounded-br-none bg-ganet-lime text-ganet-ink shadow-xl [transform:rotate(45deg)]">
+              <MapPin className="h-5 w-5 [transform:rotate(-45deg)]" />
+            </span>
+          </div>
+
+          {/* Tarjeta con la dirección */}
+          <div className="absolute bottom-5 left-5 right-5 max-w-sm rounded-2xl bg-white/10 p-5 text-white shadow-xl ring-1 ring-white/20 backdrop-blur-md sm:bottom-8 sm:left-8 sm:right-auto">
+            <p className="text-xs font-medium uppercase tracking-widest text-ganet-lime">Visítanos</p>
+            <p className="mt-2 font-display text-lg font-bold leading-snug">{EMPRESA.direccion}</p>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(EMPRESA.direccion)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ganet-ink transition hover:bg-ganet-lime"
+            >
+              <MapPin className="h-4 w-4" /> Cómo llegar
+            </a>
+          </div>
         </Reveal>
       </section>
     </>

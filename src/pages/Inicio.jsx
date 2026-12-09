@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, ClipboardList, MessageCircle, Send, Truck } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, ClipboardList, MessageCircle, Send, Truck } from 'lucide-react'
 import HeroSlider from '../components/HeroSlider'
 import ProductoCard from '../components/ProductoCard'
 import Mockup from '../components/Mockup'
 import Icono from '../components/Icono'
 import isotipo from '../assets/logo-mark.png'
 import { Contador, Reveal, Titulo } from '../components/Animados'
-import { CATEGORIAS, COLORES, EMPRESA, PRODUCTOS, SERVICIOS, productoPorId } from '../data/catalogo'
+import { CATEGORIAS, COLORES, EMPRESA, PRODUCTOS, productoPorId } from '../data/catalogo'
 import { abrirWhatsapp, useCotizacion } from '../context/Cotizacion'
 
 export default function Inicio() {
@@ -15,11 +15,10 @@ export default function Inicio() {
     <>
       <HeroSlider />
       <Cinta />
+      <Presentacion />
       <Destacados />
       <PersonalizaEnVivo />
       <Cifras />
-      <NosotrosTeaser />
-      <ServiciosTeaser />
       <ComoCotizar />
       <LlamadoFinal />
     </>
@@ -28,37 +27,52 @@ export default function Inicio() {
 
 // Cinta tipográfica: nombres de las líneas en grande, alternando relleno y contorno.
 const VENTAJAS = [
-  { icono: 'Boxes', titulo: 'Un solo proveedor', texto: 'Oficina, limpieza, marca y contabilidad' },
-  { icono: 'Palette', titulo: 'Con tu marca', texto: 'Bordado, serigrafía, sublimación y grabado' },
+  { icono: 'Boxes', titulo: 'Todo personalizado', texto: 'POP, bordados, stickers, DTF y UV DTF' },
+  { icono: 'Palette', titulo: 'Con tu marca', texto: 'Bordado, serigrafía, DTF, UV DTF y grabado' },
   { icono: 'Truck', titulo: 'Entrega a tu empresa', texto: 'Coordinamos el envío por ti' },
   { icono: 'MessageCircle', titulo: 'Cotiza por WhatsApp', texto: 'Envía tu lista y recibe precios' },
 ]
 
+const FRASES = ['Tu marca', 'A todo color', 'Desde una pieza', 'Hecho en RD', 'Listo para tu empresa']
+
 function Cinta() {
   const lineas = [...CATEGORIAS, ...CATEGORIAS, ...CATEGORIAS]
+  const frases = [...FRASES, ...FRASES, ...FRASES, ...FRASES, ...FRASES, ...FRASES]
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 pb-16 pt-10" aria-label="Lo que ofrecemos">
-      <div className="mask-fade-x">
-        <div className="flex w-max animate-marquee items-center [animation-duration:60s] hover:[animation-play-state:paused]">
-          {lineas.map((c, i) => (
-            <Link key={i} to={`/catalogo/${c.id}`} className="group flex shrink-0 items-center">
-              <span
-                className={`whitespace-nowrap px-6 font-display text-2xl font-extrabold uppercase tracking-tight transition-colors duration-300 sm:text-3xl ${
-                  i % 2 === 0
-                    ? 'text-ganet-ink group-hover:text-ganet-blue'
-                    : 'bg-gradient-to-r from-ganet-sky via-ganet-blue to-ganet-lime bg-clip-text text-transparent opacity-90 group-hover:opacity-100'
-                }`}
-              >
-                {c.corto}
+    <section className="relative overflow-hidden bg-slate-50 pb-16 pt-6" aria-label="Lo que ofrecemos">
+      {/* Dos franjas inclinadas que se cruzan y corren en sentidos opuestos */}
+      <div className="relative h-36 sm:h-44">
+        {/* Franja de atrás: frases en contorno */}
+        <div className="absolute left-[-5%] top-1/2 w-[110%] -translate-y-1/2 rotate-[6deg] sm:rotate-[2.5deg] bg-ganet-ink py-3 shadow-lg sm:py-4">
+          <div className="flex w-max animate-marquee items-center [animation-direction:reverse] [animation-duration:70s]" aria-hidden>
+            {frases.map((f, i) => (
+              <span key={i} className="flex shrink-0 items-center">
+                <span className="texto-contorno whitespace-nowrap px-5 font-display text-xl font-extrabold uppercase tracking-tight sm:text-2xl">{f}</span>
+                <span className="text-lg text-ganet-lime">✦</span>
               </span>
-              <img src={isotipo} alt="" className="h-5 w-auto shrink-0 opacity-80 transition duration-500 group-hover:rotate-[20deg] group-hover:opacity-100 sm:h-6" />
-            </Link>
-          ))}
+            ))}
+          </div>
+        </div>
+
+        {/* Franja del frente: líneas del catálogo */}
+        <div className="absolute left-[-5%] top-1/2 w-[110%] -translate-y-1/2 -rotate-[5deg] sm:-rotate-[3deg] bg-gradient-to-r from-ganet-blue via-ganet-sky to-ganet-cyan py-3 shadow-xl shadow-ganet-blue/30 sm:py-4">
+          <div className="flex w-max animate-marquee items-center [animation-duration:55s] hover:[animation-play-state:paused]">
+            {lineas.map((c, i) => (
+              <Link key={i} to={`/catalogo/${c.id}`} className="group flex shrink-0 items-center">
+                <span className="whitespace-nowrap px-6 font-display text-2xl font-extrabold uppercase tracking-tight text-white transition-colors duration-300 group-hover:text-ganet-ink sm:text-4xl">
+                  {c.corto}
+                </span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white shadow-md transition duration-500 group-hover:rotate-[20deg] sm:h-9 sm:w-9">
+                  <img src={isotipo} alt="" className="h-4 w-auto sm:h-5" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-slate-200/70 sm:grid-cols-2 ring-1 ring-slate-200/70 lg:grid-cols-4">
           {VENTAJAS.map((v, i) => (
             <Reveal key={v.titulo} retraso={i * 80} className="group flex items-start gap-4 bg-white p-5 transition hover:bg-sky-50/50 sm:p-6">
@@ -78,7 +92,7 @@ function Cinta() {
 }
 
 // Los artículos esenciales que se muestran en el carrusel del inicio.
-const ESENCIALES = ['of-01', 'te-01', 'po-01', 'pa-01', 'li-01', 'st-01']
+const ESENCIALES = ['te-01', 'po-01', 'dt-02', 'uv-01', 'st-01', 'po-03']
 const INTERVALO = 3500
 
 function Destacados() {
@@ -140,7 +154,7 @@ function Destacados() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <Titulo etiqueta="Lo más pedido">Lo esencial para tu empresa</Titulo>
+          <Titulo etiqueta="Lo más pedido">Lo más pedido con tu marca</Titulo>
           <Link to="/catalogo" className="group inline-flex items-center gap-2 text-sm font-semibold text-ganet-blue">
             Ver catálogo completo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </Link>
@@ -284,7 +298,7 @@ function Cifras() {
   const datos = [
     { n: CATEGORIAS.length, label: 'Líneas de productos' },
     { n: PRODUCTOS.length, prefijo: '+', label: 'Artículos en catálogo' },
-    { n: SERVICIOS.length, label: 'Servicios profesionales' },
+    { n: 5, label: 'Técnicas de personalización' },
     { n: 100, sufijo: '%', label: 'Personalizable con tu marca' },
   ]
   return (
@@ -303,71 +317,60 @@ function Cifras() {
   )
 }
 
-function NosotrosTeaser() {
+// Paso 1 del documento 2026: presentación formal de la empresa.
+const ESPECIALIDADES = [
+  { id: 'pop', texto: 'Artículos promocionales (POP) para eventos, ferias y regalos corporativos.' },
+  { id: 'textil', texto: 'Bordado y serigrafía en uniformes, polos, gorras y ropa corporativa.' },
+  { id: 'stickers', texto: 'Stickers, etiquetas y rotulación en vinil para productos, vehículos y vitrinas.' },
+  { id: 'dtf', texto: 'DTF textil a todo color para cualquier tela, sin mínimos altos.' },
+  { id: 'uvdtf', texto: 'UV DTF con relieve y brillo para termos, tazas, vidrio, metal y madera.' },
+]
+
+function Presentacion() {
+  const lineas = ESPECIALIDADES.map((e) => ({ ...e, cat: CATEGORIAS.find((c) => c.id === e.id) })).filter((e) => e.cat)
+
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 sm:px-6 lg:grid-cols-2">
       <Reveal className="relative">
         <div className="relative overflow-hidden rounded-[2.5rem] shadow-2xl">
-          <img src="./img/hero/equipo.webp" alt="Equipo de trabajo" className="aspect-[4/3.4] w-full object-cover" />
+          <img src="./img/hero/equipo.webp" alt="Equipo de Ganet" className="aspect-[4/3.4] w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-ganet-ink/70 via-transparent" />
         </div>
-        <div className="absolute -bottom-8 right-4 w-56 animate-float-lento rounded-3xl bg-white p-5 shadow-2xl ring-1 ring-slate-100 sm:-right-8">
+        <div className="absolute -bottom-8 right-4 w-60 animate-float-lento rounded-3xl bg-white p-5 shadow-2xl ring-1 ring-slate-100 sm:-right-8">
           <p className="font-display text-sm font-bold text-ganet-ink">{EMPRESA.ceo}</p>
           <p className="text-xs text-slate-500">CEO & Founder</p>
-          <p className="mt-3 text-sm text-slate-600">Al frente de un equipo que cuida cada detalle de tu empresa.</p>
+          <p className="mt-3 text-sm text-slate-600">RNC {EMPRESA.rnc} · Santo Domingo, República Dominicana</p>
         </div>
       </Reveal>
 
       <Reveal retraso={120}>
-        <Titulo etiqueta="Sobre nosotros">
-          Un solo aliado para <span className="text-gradient">toda tu operación</span>
+        <Titulo etiqueta="Presentación">
+          {EMPRESA.nombre.replace(' S.R.L.', '')} <span className="text-gradient">S.R.L.</span>
         </Titulo>
-        <p className="mt-5 text-slate-600">
-          En Ganet Soluciones Empresariales reunimos en un solo lugar lo que tu empresa necesita para operar: suministros, personalización de marca, productos de limpieza y servicios contables.
+        <p className="mt-5 leading-relaxed text-slate-600">
+          Somos una empresa dominicana especializada en productos personalizados. Ayudamos a empresas,
+          instituciones y emprendedores a llevar su marca a cada artículo que entregan, con acabados
+          profesionales y tiempos de entrega claros.
         </p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {['Un solo proveedor para todo', 'Atención personalizada', 'Calidad garantizada', 'Entrega a tu empresa'].map((t) => (
-            <li key={t} className="flex items-center gap-3 text-sm font-medium text-ganet-ink">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-ganet-lime/20 text-ganet-green"><Check className="h-3.5 w-3.5" /></span>
-              {t}
+        <ul className="mt-7 space-y-3">
+          {lineas.map(({ id, texto, cat }) => (
+            <li key={id}>
+              <Link to={`/catalogo/${id}`} className="group flex items-start gap-4 rounded-2xl p-2 transition hover:bg-slate-50">
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${cat.color} text-white shadow-md`}>
+                  <Icono nombre={cat.icono} className="h-5 w-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display text-sm font-bold text-ganet-ink group-hover:text-ganet-blue">{cat.nombre}</span>
+                  <span className="block text-sm text-slate-500">{texto}</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
         <Link to="/nosotros" className="group mt-9 inline-flex items-center gap-2 rounded-full bg-ganet-ink px-6 py-3.5 font-semibold text-white transition hover:bg-ganet-blue">
-          Conoce nuestra historia <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          Conoce más sobre Ganet <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
         </Link>
       </Reveal>
-    </section>
-  )
-}
-
-function ServiciosTeaser() {
-  return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white to-slate-50 py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal>
-          <Titulo etiqueta="Servicios profesionales" centro>
-            También cuidamos <span className="text-gradient">tus números</span>
-          </Titulo>
-        </Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {SERVICIOS.map((s, i) => (
-            <Reveal key={s.id} retraso={i * 100}>
-              <Link to="/servicios" className="group relative block h-full overflow-hidden rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl">
-                <span className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-gradient-to-br from-ganet-cyan/20 to-ganet-lime/20 transition group-hover:scale-150" />
-                <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-ganet-ink text-ganet-cyan shadow-lg">
-                  <Icono nombre={s.icono} className="h-6 w-6" />
-                </span>
-                <h3 className="relative mt-6 font-display text-xl font-bold text-ganet-ink">{s.nombre}</h3>
-                <p className="relative mt-3 text-sm leading-relaxed text-slate-500">{s.descripcion}</p>
-                <span className="relative mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ganet-blue transition group-hover:gap-3">
-                  Saber más <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </div>
     </section>
   )
 }
@@ -410,7 +413,7 @@ function LlamadoFinal() {
       <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#E7F3FB] via-[#EAF7FA] to-[#EEF6E6] p-10 text-ganet-ink ring-1 ring-ganet-sky/20 sm:p-16">
         <span className="pointer-events-none absolute -right-10 -top-24 select-none font-display text-[18rem] font-extrabold leading-none text-ganet-sky/10">G</span>
         <div className="relative max-w-2xl">
-          <h2 className="font-display text-3xl font-extrabold sm:text-5xl">¿Listo para equipar tu empresa?</h2>
+          <h2 className="font-display text-3xl font-extrabold sm:text-5xl">¿Listo para ponerle tu marca a todo?</h2>
           <p className="mt-4 text-lg text-slate-600">Arma tu lista en el catálogo o escríbenos con lo que necesitas y te enviamos precios y tiempos de entrega.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button onClick={abrir} className="inline-flex items-center gap-2 rounded-full bg-ganet-ink px-6 py-3.5 font-semibold text-white transition hover:bg-ganet-night">

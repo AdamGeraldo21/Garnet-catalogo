@@ -59,12 +59,16 @@ export function Contador({ hasta, prefijo = '', sufijo = '', duracion = 1400 }) 
 }
 
 // Encabezado de páginas internas con foto de fondo.
-export function PageHeader({ titulo, subtitulo, etiqueta, imagen, children }) {
+// `lado`: contenido opcional a la derecha (por ejemplo un collage) en pantallas grandes.
+export function PageHeader({ titulo, subtitulo, etiqueta, imagen, lado, children }) {
   return (
     <section className="relative isolate overflow-hidden bg-ganet-ink pb-24 pt-32 text-white lg:pb-28 lg:pt-40">
       {imagen && <img src={imagen} alt="" className="absolute inset-0 -z-20 h-full w-full animate-kenburns object-cover opacity-40" />}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ganet-ink via-ganet-ink/90 to-ganet-ink/40" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-96 w-96 animate-glow rounded-full bg-ganet-blue/30 blur-[110px]" />
+      <div aria-hidden className="absolute -bottom-32 left-1/4 -z-10 h-80 w-80 animate-float-lento rounded-full bg-ganet-cyan/15 blur-[100px]" />
+      <div className={`mx-auto max-w-7xl px-4 sm:px-6 ${lado ? 'grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]' : ''}`}>
+        <div className="min-w-0">
         {etiqueta && (
           <p className="flex items-center gap-3 text-sm font-medium text-ganet-sky">
             <span className="h-px w-8 bg-current opacity-60" />
@@ -74,6 +78,8 @@ export function PageHeader({ titulo, subtitulo, etiqueta, imagen, children }) {
         <h1 className="mt-5 max-w-3xl animate-fade-up font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">{titulo}</h1>
         {subtitulo && <p className="mt-5 max-w-2xl animate-fade-up text-lg text-slate-300 [animation-delay:120ms]">{subtitulo}</p>}
         {children}
+        </div>
+        {lado && <div className="relative hidden lg:block">{lado}</div>}
       </div>
       <svg className="absolute inset-x-0 bottom-0 h-12 w-full text-slate-50 sm:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden>
         <path fill="currentColor" d="M0,64 C360,120 1080,0 1440,56 L1440,100 L0,100 Z" />

@@ -1,15 +1,15 @@
 // Textos de la página "Sobre nosotros". Edítalos libremente.
 
 export const QUIENES_SOMOS = [
-  'Ganet Soluciones Empresariales S.R.L. es una empresa dominicana con sede en Santo Domingo que nace con una idea sencilla: que las empresas encuentren en un solo aliado todo lo que necesitan para operar.',
-  'Suplimos artículos de oficina, papelería, materiales escolares, artículos promocionales, bordados, serigrafía, stickers y productos de limpieza, y complementamos con servicios de contabilidad, auditoría y asesoría fiscal.',
+  'Ganet Soluciones Empresariales S.R.L. es una empresa dominicana con sede en Santo Domingo especializada en productos personalizados: llevamos la marca de cada cliente a los artículos que usa, regala y vende.',
+  'Trabajamos artículos promocionales (POP), bordados y serigrafía, stickers y rotulación, DTF textil y UV DTF, con acabado profesional y entrega directa a tu empresa.',
 ]
 
 export const MISION =
-  'Facilitar la operación de las empresas dominicanas con suministros de calidad, personalización de marca y servicios contables confiables, brindando una atención cercana y soluciones a la medida.'
+  'Hacer que la marca de cada empresa dominicana se vea en todo lo que entrega, con productos personalizados de calidad, atención cercana y tiempos de entrega claros.'
 
 export const VISION =
-  'Ser el aliado integral de referencia para pequeñas y medianas empresas en República Dominicana, reconocido por nuestra atención al detalle, cumplimiento y creatividad.'
+  'Ser la referencia en productos personalizados para empresas en República Dominicana, reconocidos por nuestra atención al detalle, cumplimiento y creatividad.'
 
 export const VALORES = [
   { icono: 'Target', titulo: 'Atención al detalle', texto: 'La precisión geométrica de nuestra “G” refleja el enfoque meticuloso que aplicamos en cada proyecto.' },
@@ -19,8 +19,8 @@ export const VALORES = [
 ]
 
 export const POR_QUE = [
-  { icono: 'Boxes', titulo: 'Todo en un solo lugar', texto: 'Oficina, limpieza, personalización y contabilidad con un único proveedor.' },
-  { icono: 'Palette', titulo: 'Tu marca, a tu manera', texto: 'Personalizamos uniformes y artículos con bordado, serigrafía, sublimación o grabado.' },
+  { icono: 'Boxes', titulo: 'Todo en un solo lugar', texto: 'POP, bordados, stickers, DTF textil y UV DTF con un único proveedor.' },
+  { icono: 'Palette', titulo: 'Tu marca, a tu manera', texto: 'Personalizamos uniformes y artículos con bordado, serigrafía, DTF, UV DTF, sublimación o grabado.' },
   { icono: 'Truck', titulo: 'Entrega a tu empresa', texto: 'Coordinamos la entrega para que no tengas que salir de la oficina.' },
   { icono: 'MessageCircle', titulo: 'Respuesta rápida', texto: 'Cotiza por WhatsApp y recibe tu propuesta con precios y tiempos de entrega.' },
 ]

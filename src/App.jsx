@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CotizacionDrawer from './components/CotizacionDrawer'
@@ -8,7 +8,6 @@ import Inicio from './pages/Inicio'
 import Catalogo from './pages/Catalogo'
 import Producto from './pages/Producto'
 import Personaliza from './pages/Personaliza'
-import Servicios from './pages/Servicios'
 import Nosotros from './pages/Nosotros'
 import Contacto from './pages/Contacto'
 import NoEncontrado from './pages/NoEncontrado'
@@ -18,7 +17,6 @@ const TITULOS = {
   '/catalogo': 'Catálogo',
   '/producto': 'Producto',
   '/personaliza': 'Personaliza',
-  '/servicios': 'Servicios',
   '/nosotros': 'Sobre nosotros',
   '/contacto': 'Contacto',
 }
@@ -48,7 +46,7 @@ export default function App() {
           <Route path="/catalogo/:categoria" element={<Catalogo />} />
           <Route path="/producto/:id" element={<Producto />} />
           <Route path="/personaliza" element={<Personaliza />} />
-          <Route path="/servicios" element={<Servicios />} />
+          <Route path="/servicios" element={<Navigate to="/catalogo" replace />} />
           <Route path="/nosotros" element={<Nosotros />} />
           <Route path="/contacto" element={<Contacto />} />
           <Route path="*" element={<NoEncontrado />} />

@@ -1,16 +1,15 @@
 # Ganet — Catálogo web
 
-Sitio de **Ganet Soluciones Empresariales S.R.L.**: catálogo de productos, estudio de personalización en vivo, servicios contables y cotización por WhatsApp.
+Sitio de **Ganet Soluciones Empresariales S.R.L.**: catálogo de productos personalizados (POP, bordados, stickers, DTF textil y UV DTF), estudio de personalización en vivo y cotización por WhatsApp.
 
 ## Páginas
 
 | Ruta | Contenido |
 | --- | --- |
-| `#/` | Inicio: banner animado, favoritos, demo de personalización, servicios |
+| `#/` | Inicio: banner animado, presentación de Ganet, favoritos, demo de personalización |
 | `#/catalogo` y `#/catalogo/:linea` | Catálogo con líneas, búsqueda y filtros |
 | `#/producto/:id` | Ficha del producto con vista previa personalizable |
 | `#/personaliza` | Estudio: sube tu logo y pruébalo en todos los productos |
-| `#/servicios` | Contabilidad, auditoría y asesoría fiscal |
 | `#/nosotros` | Quiénes somos, misión, visión, valores y marca |
 | `#/contacto` | Formulario (WhatsApp / correo) y mapa |
 

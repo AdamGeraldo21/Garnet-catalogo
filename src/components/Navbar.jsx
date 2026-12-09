@@ -11,7 +11,6 @@ export const LINKS = [
   { to: '/', label: 'Inicio' },
   { to: '/catalogo', label: 'Catálogo', menu: true },
   { to: '/personaliza', label: 'Personaliza', nuevo: true },
-  { to: '/servicios', label: 'Servicios' },
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ]
